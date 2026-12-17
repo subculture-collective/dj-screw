@@ -24,9 +24,32 @@ The core runs with `ARKHIV_PUBLIC=0`, like Lineage. Caddy allows only `GET` and
 reviewed media (`.../representations/*/resolve` and `.../media`) with
 `action=play`; every other API path returns 404.
 
-## Deploy a new frontend
+## Automatic deploys
 
-There is no automatic deploy yet. From a checkout of `main` on Kvant:
+`woodroom-deploy.timer` on Almaz runs `scripts/deploy.sh` every hour from the
+checkout in `/srv/apps/woodroom`. When `main` has moved it builds the web image,
+backs up the database to `backups/auto-*.dump` (the ten newest are kept), runs
+the migrations, swaps the web image and the core pin together, and checks the
+page and the core version. Arkhiv's consumer registry lists this repository, so
+new engine and viewer releases arrive as pull requests, merge when the checks
+pass and go live with the next run.
+
+```bash
+sudo systemctl start woodroom-deploy.service   # deploy now
+journalctl -u woodroom-deploy.service -n 50    # what the last run did
+```
+
+If a deploy fails, the previous images come back and the revision is recorded in
+`runtime/failed-revision`. Later runs skip it until `main` moves or that file is
+deleted. Migrations are not undone; restore the dump if one must be.
+
+The timer does not touch `compose.yml` or `nginx.conf` in the stack folder.
+To stop automatic deploys: `sudo systemctl disable --now woodroom-deploy.timer`.
+To go back to an older build, stop the timer first, then follow the steps below.
+
+## Deploy by hand
+
+From a checkout of `main` on Kvant:
 
 ```bash
 rev=$(git rev-parse HEAD)

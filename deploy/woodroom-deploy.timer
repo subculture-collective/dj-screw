@@ -1,0 +1,10 @@
+[Unit]
+Description=Woodroom: hourly deploy check
+
+[Timer]
+OnCalendar=*:37
+RandomizedDelaySec=3min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
