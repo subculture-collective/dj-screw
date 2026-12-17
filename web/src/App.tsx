@@ -1214,6 +1214,20 @@ export default function App() {
             </nav>
           )}
         </section>}
+        <section className="site-notice" aria-labelledby="notice-title">
+          <h2 id="notice-title">Rights and removals</h2>
+          <p>
+            {tapeCopy.disclaimer} It isn’t run or endorsed by the Internet
+            Archive either. Rights in the tapes and the songs on them stay with
+            their owners, and this site grants no license to reuse them. There
+            are no ads, and nothing here is for sale.
+          </p>
+          <p>
+            If you own rights in this material, or something is wrong, use the{" "}
+            <a href="https://subcult.tv/contact">SUBCULT contact page</a> and
+            include the tape’s link and the details of your request.
+          </p>
+        </section>
         <footer>
           <div>
             <p>
@@ -1221,8 +1235,8 @@ export default function App() {
               preserved by the Internet Archive.
             </p>
             <p>
-              Availability and playback depend on the source files. Audio
-              streams from the Internet Archive. {tapeCopy.disclaimer}
+              Availability and playback depend on the source files. Audio plays
+              from our own copies of the Internet Archive’s files.
             </p>
           </div>
           {status && (

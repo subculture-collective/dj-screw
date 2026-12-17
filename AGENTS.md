@@ -76,3 +76,6 @@ workflow yet: a merge to main does not deploy. Follow
 `docs/runbooks/deployment.md` to ship a frontend or core change, and verify the
 live site afterwards.
 Metadata workers, media review and acquisition remain separate operator workflows.
+
+Keep the rights notice and the removal contact. Link to subcult.tv, never to Patreon
+or the support page: this site serves recordings other people own.

@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 COLLECTION = "dj-screw-discography"
 AUDIO = (".mp3", ".flac", ".ogg", ".wav", ".m4a")
-UA = {"User-Agent": "woodroom-audio-mirror/1.0"}
+UA = {"User-Agent": "Woodroom/1.0 (audio mirror; +https://woodroom.subcult.tv)"}
 root = os.path.abspath(sys.argv[1])
 workers = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 
