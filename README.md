@@ -128,8 +128,8 @@ Live at https://woodroom.subcult.tv/ on Almaz since 2026-11-21. The web app
 builds into a static nginx image from [`web/Dockerfile`](web/Dockerfile) and
 runs beside the pinned engine and PostgreSQL. Caddy exposes only catalog reads
 and playback. [The deployment runbook](docs/runbooks/deployment.md) covers the
-host layout, frontend and core updates, rollback and catalog jobs. There is no
-automatic deploy yet.
+host layout, frontend and core updates, rollback and catalog jobs. `main`
+deploys itself within the hour.
 
 ## Project layout
 

@@ -1,0 +1,12 @@
+# Installed in /etc/systemd/system on Almaz.
+[Unit]
+Description=Woodroom: deploy main when it has moved
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=onnwee
+WorkingDirectory=/srv/apps/woodroom
+TimeoutStartSec=45min
+ExecStart=/srv/apps/woodroom/scripts/deploy.sh
