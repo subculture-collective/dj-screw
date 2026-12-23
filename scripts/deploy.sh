@@ -1,7 +1,8 @@
 #!/bin/sh
-# Hourly job on Almaz: deploy main when it has moved. Backs up the database,
-# builds the web image, migrates, swaps both images and checks the result. A
-# failed deploy restores the previous images and that revision is not retried.
+# Hourly job on the production server: deploy main when it has moved. Backs up
+# the database, builds the web image, migrates, swaps both images and checks the
+# result. A failed deploy restores the previous images and that revision is not
+# retried.
 set -eu
 cd "$(dirname "$0")/.."
 stack=${WOODROOM_STACK:-/mnt/spektr/server/data/woodroom}

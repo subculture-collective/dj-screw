@@ -41,5 +41,5 @@ his house in Houston.
   future engine option for query-based discovery.
 - The calendar and On this day views still exist by URL, but they are not
   linked because the data has no month or day.
-- Lineage-specific host deployment (Dozor receiver, core wrapper, backup gate)
+- Lineage-specific host deployment (monitoring-host receiver, core wrapper, backup gate)
   is not carried over. Deployment needs its own owner decision and host profile.

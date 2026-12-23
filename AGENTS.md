@@ -71,7 +71,7 @@ date/artist views must honor source-catalog exclusions.
 ## Delivery
 
 `PR CI` verifies pull requests on GitHub. Woodroom is live at
-`woodroom.subcult.tv` on Almaz (owner-authorized 2026-11-21). There is no deploy
+`woodroom.subcult.tv` on the production server (owner-authorized 2026-11-21). There is no deploy
 workflow yet: a merge to main does not deploy. Follow
 `docs/runbooks/deployment.md` to ship a frontend or core change, and verify the
 live site afterwards.
