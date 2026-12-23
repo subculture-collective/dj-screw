@@ -31,19 +31,19 @@ collection with a byte budget, a free-space reserve and recovery evidence.
   files whose size and MD5 match what Internet Archive publishes.
 - There is no independent copy. Recovery is downloading the files again from
   Internet Archive with the same script. The checksum receipt the engine
-  requires is written over the primary copy on Almaz; its SHA-256 in each
+  requires is written over the primary copy on the production server; its SHA-256 in each
   review records the files' checksums at review time, not a second copy.
 - The streaming collection stays in the database until the switch is verified,
   so rolling back is pointing the frontend at it again.
 
 ## Consequences
 
-- Almaz serves the audio bandwidth that Internet Archive served before.
+- The production server serves the audio bandwidth that Internet Archive served before.
 - If Internet Archive removes or changes an item, our copy keeps playing, but a
   lost disk means downloading everything again, and anything Internet Archive no
   longer has is gone.
 - New or changed items need a mirror run and a review before they play.
   Listing exclusions, corrections and artist profiles belong to each engine
   collection and must be set on the local one.
-- About 60 GB on Almaz's `/mnt/spektr` volume, inside the collection's byte
+- About 60 GB on the production server's `$DATA_ROOT` volume, inside the collection's byte
   budget.

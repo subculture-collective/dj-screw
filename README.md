@@ -124,7 +124,7 @@ discovery.
 
 ## Deploy
 
-Live at https://woodroom.subcult.tv/ on Almaz since 2026-11-21. The web app
+Live at https://woodroom.subcult.tv/ on the production server since 2026-11-21. The web app
 builds into a static nginx image from [`web/Dockerfile`](web/Dockerfile) and
 runs beside the pinned engine and PostgreSQL. Caddy exposes only catalog reads
 and playback. [The deployment runbook](docs/runbooks/deployment.md) covers the

@@ -9,7 +9,7 @@ copy of the originals (ADR 0004).
 
 | Item | Value |
 | --- | --- |
-| Host | Almaz, Compose project `woodroom` in `/mnt/spektr/server/data/woodroom` |
+| Host | The production server, Compose project `woodroom` in `$DATA_ROOT/woodroom` (`WOODROOM_STACK` in `scripts/deploy.sh`) |
 | Services | `db` (PostgreSQL 17), `core` (the pin in `deploy/archive-core.env`), `web` (`woodroom-web:<main commit>`), `operator` profile for jobs |
 | Networks | `core` 10.254.80.0/24 and `api` 10.254.81.0/24, both internal; `web` also joins `projects`, where Caddy reaches it as `woodroom-web` |
 | Audio | `media/dj-screw-discography-local/<identifier>/<file>`, 6,294 MP3s (58.2 GB), mounted read-only at `/media` in `core` and `operator`. No recovery copy: recovery is downloading again |
@@ -17,7 +17,7 @@ copy of the originals (ADR 0004).
 | Configuration | `.env` (`ARCHIVE_ENGINE_IMAGE`, `WEB_IMAGE`); secrets in `runtime/` (mode 600 except the PostgreSQL password file) |
 | nginx | `nginx.conf` beside the compose file replaces the image's config: it proxies `/api` to `woodroom-core`, because another app already answers to `api` on `projects` |
 | Edge | Caddy site `sites/woodroom.Caddyfile`, imported at the end of the main Caddyfile; the tunnel's `*.subcult.tv` rule already reaches Caddy |
-| Monitoring | Dozor blackbox probes of `/` and `/api/version`; alert `WoodroomDown` (`alerts/woodroom.yml`) |
+| Monitoring | Monitoring-host blackbox probes of `/` and `/api/version`; alert `WoodroomDown` (`alerts/woodroom.yml`) |
 
 The core runs with `ARKHIV_PUBLIC=0`, like Lineage. Caddy allows only `GET` and
 `HEAD`, `/api/version`, `/api/source-catalog/v1/*`, and playback resolution and
@@ -26,7 +26,7 @@ reviewed media (`.../representations/*/resolve` and `.../media`) with
 
 ## Automatic deploys
 
-`woodroom-deploy.timer` on Almaz runs `scripts/deploy.sh` every hour from the
+`woodroom-deploy.timer` on the production server runs `scripts/deploy.sh` every hour from the
 checkout in `/srv/apps/woodroom`. When `main` has moved it builds the web image,
 backs up the database to `backups/auto-*.dump` (the ten newest are kept), runs
 the migrations, swaps the web image and the core pin together, and checks the
@@ -49,7 +49,7 @@ To go back to an older build, stop the timer first, then follow the steps below.
 
 ## Deploy by hand
 
-From a checkout of `main` on Kvant:
+From a checkout of `main` on the development host:
 
 ```bash
 rev=$(git rev-parse HEAD)
@@ -58,13 +58,13 @@ docker build --network=host -f web/Dockerfile \
   --label org.opencontainers.image.source=https://github.com/subculture-collective/dj-screw \
   -t woodroom-web:$rev web
 docker run --rm --network none --entrypoint nginx woodroom-web:$rev -t
-docker save woodroom-web:$rev | ssh almaz docker load
+docker save woodroom-web:$rev | ssh "$PRODUCTION_HOST" docker load
 ```
 
-Then on Almaz, record the previous image, switch and check:
+Then on the production server, record the previous image, switch and check:
 
 ```bash
-cd /mnt/spektr/server/data/woodroom
+cd $DATA_ROOT/woodroom
 cp .env .env.before-$rev
 sed -i "s/^WEB_IMAGE=.*/WEB_IMAGE=woodroom-web:$rev/" .env
 docker compose -p woodroom up -d web
@@ -86,7 +86,7 @@ Run engine commands through the `operator` profile, which can reach Internet
 Archive:
 
 ```bash
-cd /mnt/spektr/server/data/woodroom
+cd $DATA_ROOT/woodroom
 op() { docker compose -p woodroom --profile operator run --rm -T operator "$@"; }
 op discover-catalog --collection dj-screw-discography-local --pages 1 --items 100 --delay 1s --timeout 10m
 op review-source-audio-batch --collection dj-screw-discography-local --items 100 --timeout 30m \
@@ -101,13 +101,13 @@ rebuilt from the collection, but take a dump before upgrades.
 
 The engine plays an item only when every selected track is on disk with the
 size and MD5 of the retained source snapshot and the size and SHA-256 of the
-checksum receipt. To add or refresh audio, on Almaz:
+checksum receipt. To add or refresh audio, on the production server:
 
 ```bash
-cd /mnt/spektr/server/data/woodroom
+cd $DATA_ROOT/woodroom
 python3 -I inputs/mirror_audio.py media/dj-screw-discography-local     # scripts/mirror_audio.py
 python3 -I inputs/source_audio_receipt.py --collection dj-screw-discography-local \
-  --root media/dj-screw-discography-local --host almaz \
+  --root media/dj-screw-discography-local --host "$(hostname)" \
   --output runtime/receipts/dj-screw-local-receipt-$(date -u +%Y-%m-%d).json  # from Arkhiv's scripts/
 op review-source-audio-batch --collection dj-screw-discography-local --items 100 --timeout 30m \
   --recovery-receipt /receipts/dj-screw-local-receipt-YYYY-MM-DD.json --notes "..."
@@ -119,7 +119,7 @@ owner's decision there is no independent copy, so its hash in each review
 records the files' checksums, and recovery means running the mirror again.
 Items with a missing or changed file stay unplayable and are retried after an
 hour. The budget (75 GB) covers the collection folder; the reserve (50 GiB) is
-free space `/mnt/spektr` must keep. Raise them only with `review-budget`.
+free space `$DATA_ROOT` must keep. Raise them only with `review-budget`.
 
 Roll back to streaming by deploying a frontend whose `brand.collection` is
 `dj-screw-discography`; that collection keeps its reviews.
