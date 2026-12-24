@@ -170,3 +170,10 @@ export const roomPosters = [
   { slot: "g", lower: true, artist: "UGK", title: "Ridin' Dirty", src: "ugk", shape: "wide" },
   { slot: "h", lower: true, artist: "Big Pokey", title: "Hardest Pit in the Litter", src: "pokey-photo", shape: "tall" },
 ] as const;
+
+export const donateCopy = {
+  title: "Support the Internet Archive",
+  body: "The tapes here come from the Internet Archive, a nonprofit library that relies on donations. If you enjoy listening, please consider giving to the Internet Archive. Your money goes straight there, and SUBCULT gets none of it.",
+  action: "Donate to the Internet Archive",
+  url: "https://archive.org/donate/",
+} as const;

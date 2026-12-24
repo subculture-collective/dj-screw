@@ -27,6 +27,7 @@ describe("Live Music Archive", () => {
     expect(html).toContain(">Woodroom<");
     expect(html).toContain(brand.tagline);
     expect(html).toContain('class="stripes"');
+    expect(html).toContain('href="https://archive.org/donate/"');
     expect(html).toContain('class="masthead"');
     expect(html).not.toContain("arkhiv<span>");
   });
