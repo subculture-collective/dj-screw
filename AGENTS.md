@@ -78,4 +78,5 @@ live site afterwards.
 Metadata workers, media review and acquisition remain separate operator workflows.
 
 Keep the rights notice and the removal contact. Link to subcult.tv, never to Patreon
-or the support page: this site serves recordings other people own.
+or the support page: this site serves recordings other people own. The Internet
+Archive donation link is fine, because none of that money goes to SUBCULT.
